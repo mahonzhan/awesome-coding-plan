@@ -110,12 +110,61 @@
     td.appendChild(ul);
   });
 
-  /* ── 宽表格：可用左右方向键 / 拖拽滚动，并提示可横向滚动 ───────────────── */
-  document.querySelectorAll('.main-content table').forEach(function (t) {
-    if (t.scrollWidth > t.clientWidth) {
-      t.setAttribute('tabindex', '0');
-      t.setAttribute('role', 'region');
-      t.setAttribute('aria-label', '可横向滚动的数据表格');
+  /* ── 表格滚动区 ──────────────────────────────────────────────────────── */
+  document.querySelectorAll('.main-content table').forEach(function (table) {
+    var wrap = table.parentElement;
+    if (!wrap.classList.contains('table-wrap')) {
+      wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      table.parentNode.insertBefore(wrap, table);
+      wrap.appendChild(table);
     }
+
+    var columns = [];
+    table.querySelectorAll('thead th').forEach(function (header) {
+      var label = header.textContent.trim();
+      var columnClass = '';
+      if (/官方说明|GPU/.test(label)) {
+        columnClass = 'col-desc';
+      } else if (/发布时间|^TPS$|上下文|Token 消耗比例|备注/.test(label)) {
+        columnClass = 'col-compact';
+      }
+      if (columnClass) header.classList.add(columnClass);
+      columns[header.cellIndex] = columnClass;
+    });
+
+    table.querySelectorAll('tbody td').forEach(function (cell) {
+      var columnClass = columns[cell.cellIndex];
+      if (columnClass) cell.classList.add(columnClass);
+      if (!cell.children.length && cell.textContent.trim() === '/') {
+        cell.classList.add('cell-empty');
+      }
+    });
+
+    function syncScrollState() {
+      wrap.classList.toggle('is-scrolled-y', wrap.scrollTop > 1);
+      wrap.classList.toggle('is-scrolled-x', wrap.scrollLeft > 1);
+
+      var scrollable = wrap.scrollWidth > wrap.clientWidth || wrap.scrollHeight > wrap.clientHeight;
+      if (scrollable) {
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', '可滚动的数据表格');
+      } else {
+        wrap.removeAttribute('tabindex');
+        wrap.removeAttribute('role');
+        wrap.removeAttribute('aria-label');
+      }
+    }
+
+    wrap.addEventListener('scroll', syncScrollState, { passive: true });
+    if ('ResizeObserver' in window) {
+      var resizeObserver = new ResizeObserver(syncScrollState);
+      resizeObserver.observe(wrap);
+      resizeObserver.observe(table);
+    } else {
+      window.addEventListener('resize', syncScrollState);
+    }
+    syncScrollState();
   });
 })();

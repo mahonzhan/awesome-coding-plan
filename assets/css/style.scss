@@ -25,7 +25,11 @@
   --code-bg:       #f3f6fa;
   --code-text:     #567482;
   --shadow:        rgba(31, 35, 40, 0.12);
-  --row-hover:     #f6f8fa;
+  --th-bg:         #f3f6f9;
+  --row-alt:       #fafbfc;
+  --row-hover:     #eef4fb;
+  --sticky-shadow-x: 4px 0 10px -3px rgba(31, 35, 40, 0.14);
+  --sticky-shadow-y: 0 4px 10px -3px rgba(31, 35, 40, 0.14);
   --warn-bg:       #fff8e5;
 }
 
@@ -47,7 +51,11 @@
     --code-bg:       #161b22;
     --code-text:     #9fb6c4;
     --shadow:        rgba(0, 0, 0, 0.5);
-    --row-hover:     #161b22;
+    --th-bg:         #1c222b;
+    --row-alt:       #11161d;
+    --row-hover:     #1b2430;
+    --sticky-shadow-x: 4px 0 12px -2px rgba(0, 0, 0, 0.55);
+    --sticky-shadow-y: 0 4px 12px -2px rgba(0, 0, 0, 0.55);
     --warn-bg:       #2b2312;
   }
 }
@@ -69,7 +77,11 @@
   --code-bg:       #161b22;
   --code-text:     #9fb6c4;
   --shadow:        rgba(0, 0, 0, 0.5);
-  --row-hover:     #161b22;
+  --th-bg:         #1c222b;
+  --row-alt:       #11161d;
+  --row-hover:     #1b2430;
+  --sticky-shadow-x: 4px 0 12px -2px rgba(0, 0, 0, 0.55);
+  --sticky-shadow-y: 0 4px 12px -2px rgba(0, 0, 0, 0.55);
   --warn-bg:       #2b2312;
 }
 
@@ -227,72 +239,138 @@ a { color: var(--link); }
 
 /* ── 表格：本站的核心内容 ──────────────────────────────────────────────── */
 
-.main-content table {
-  display: block;
+.main-content .table-wrap {
+  position: relative;
   width: 100%;
   max-width: 100%;
+  max-height: 76vh;
+  overflow: auto;
+  margin: 1.2rem 0 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  background: var(--bg);
+  box-shadow: 0 1px 3px rgba(31, 35, 40, 0.04);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg-subtle);
+}
+
+@media screen and (min-height: 1027px) {
+  .main-content .table-wrap { max-height: 780px; }
+}
+
+.main-content .table-wrap:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+/* JavaScript 未运行时，宽表仍可横向滚动。 */
+.main-content > table {
+  display: block;
   overflow-x: auto;
-  overflow-y: visible;
+}
+
+.main-content table {
   border-collapse: separate;
   border-spacing: 0;
-  margin: 1.2rem 0 1.8rem;
-  font-size: .82rem;
-  line-height: 1.45;
-  border: 1px solid var(--border);
-  border-radius: .5rem;
+  font-size: .84rem;
+  line-height: 1.5;
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
-  overscroll-behavior-x: contain;
+}
+
+.main-content .table-wrap table {
+  display: table;
+  width: 100%;
+  max-width: none;
+  overflow: visible;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .main-content table th,
 .main-content table td {
-  padding: .5rem .7rem;
+  padding: .62rem .85rem;
   border: 0;
   border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
   vertical-align: top;
   text-align: left;
 }
 
+.main-content table th:last-child,
+.main-content table td:last-child { border-right: 0; }
+
 .main-content table thead th {
-  background: var(--bg-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--th-bg);
   color: var(--text);
   font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .01em;
   white-space: nowrap;
-  border-bottom: 2px solid var(--border);
+  padding: .72rem .85rem;
+  border-bottom: 1.5px solid var(--border);
+  vertical-align: middle;
 }
 
+.main-content table tbody td { background: var(--bg); }
+.main-content table tbody tr:nth-child(even) td { background: var(--row-alt); }
 .main-content table tbody tr:last-child td { border-bottom: 0; }
 .main-content table tbody tr:hover td { background: var(--row-hover); }
 
-/* 首列固定，横向滚动时始终可见 */
+/* 左上角单元格同时固定在两条轴上，层级高于表头和首列。 */
 .main-content table th:first-child,
 .main-content table td:first-child {
   position: sticky;
   left: 0;
   z-index: 2;
-  background: var(--bg);
-  min-width: 11rem;
-  max-width: 20rem;
-  box-shadow: 1px 0 0 var(--border-subtle);
+  min-width: 12.5rem;
+  max-width: 19rem;
+  border-right: 1px solid var(--border);
 }
-.main-content table thead th:first-child { background: var(--bg-subtle); z-index: 3; }
-.main-content table tbody tr:hover td:first-child { background: var(--row-hover); }
+
+.main-content table thead th:first-child { z-index: 5; }
+
+.main-content .table-wrap.is-scrolled-y thead th { box-shadow: var(--sticky-shadow-y); }
+.main-content .table-wrap.is-scrolled-x th:first-child,
+.main-content .table-wrap.is-scrolled-x td:first-child { box-shadow: var(--sticky-shadow-x); }
+.main-content .table-wrap.is-scrolled-y.is-scrolled-x thead th:first-child {
+  box-shadow: var(--sticky-shadow-x), var(--sticky-shadow-y);
+}
+
+.main-content table td.col-desc { min-width: 15rem; max-width: 24rem; }
+.main-content table td.col-compact { white-space: nowrap; }
+.main-content table td.cell-empty { color: var(--text-muted); opacity: .5; text-align: center; }
 
 /* 单元格内的 GPU 需求列表 */
 .main-content table ul {
   margin: 0;
-  padding-left: 1.1em;
-  font-size: .95em;
+  padding-left: 1.15em;
+  font-size: .92em;
+  line-height: 1.5;
 }
 .main-content table ul li { margin: 0; }
+.main-content table ul li + li { margin-top: .15rem; }
 
-.main-content table img { max-width: none; vertical-align: middle; }
+.main-content table img {
+  max-width: none;
+  vertical-align: -3px;
+  margin-right: .35rem;
+  border-radius: 3px;
+}
 
 /* 滚动条 */
-.main-content table::-webkit-scrollbar { height: 10px; }
-.main-content table::-webkit-scrollbar-track { background: var(--bg-subtle); border-radius: 5px; }
-.main-content table::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
-.main-content table::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+.main-content .table-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.main-content .table-wrap::-webkit-scrollbar-track,
+.main-content .table-wrap::-webkit-scrollbar-corner { background: var(--bg-subtle); }
+.main-content .table-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.main-content .table-wrap::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
 /* ── 回到顶部 ─────────────────────────────────────────────────────────────── */
 
@@ -340,12 +418,17 @@ a { color: var(--link); }
   .project-tagline { font-size: .95rem; }
   .page-wrap { padding: 0 1rem; }
   .main-content { font-size: .95rem; }
+  .main-content .table-wrap { max-height: 70vh; border-radius: .45rem; }
   .main-content table { font-size: .78rem; }
   .main-content table th:first-child,
-  .main-content table td:first-child { min-width: 8rem; max-width: 11rem; }
+  .main-content table td:first-child { min-width: 8.5rem; max-width: 12rem; }
 }
 
 @media print {
   .page-header, .toc, .to-top { display: none !important; }
-  .main-content table { display: table; font-size: .6rem; }
+  .main-content .table-wrap { max-height: none; overflow: visible; border: 0; box-shadow: none; }
+  .main-content table,
+  .main-content > table { display: table; font-size: .6rem; }
+  .main-content table th,
+  .main-content table td { position: static !important; box-shadow: none !important; }
 }

@@ -111,6 +111,8 @@
 
 *如果你也在做 Agent Harness 研究，可以关注我的另外一个项目 [Awesome Agent Harness](https://github.com/mahonzhan/awesome-agent-harness)*
 
+*如需按类别对比 35 款 AI IDE、终端编程智能体与代码审查工具，可参考 [CodeAI.sh](https://codeai.sh/)*
+
 ## Star History
 
 <a href="https://www.star-history.com/?repos=mahonzhan%2Fawesome-agent-harness&type=date&legend=top-left">

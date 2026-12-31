@@ -30,6 +30,7 @@
 | [Ollama Pro](https://ollama.com/pricing) |  $20   |   includes $60 of monthly usage |    /   |  /   |  /   |  /  |  /   |  /  |  / |    $60     |  3  |
 | <img src="assets/icons/opencode.svg" width="16" height="16" alt="OpenCode" /> [OpenCode Go](https://opencode.ai/go) |   $10.00 (首月 $5)  | 包含 GLM-5.1, Kimi K2.6, MiMo-V2.5-Pro, DeepSeek V4 Pro, Qwen3.6 Plus 和 MiniMax M2.7 等 |    /  |  $12   |  1.2   |  /  |  $30   |  3  |  / |    $60     |  6  |
 | [OpenRouter](https://openrouter.ai) |  部分模型限免 50 reqs/day   |  hy3-preview/minimax-m2.5/qwen3-coder 等模型限免  |          |           |     |        |           |      |     |             |     |
+| [SuperToken](https://supertoken.id/pricing/) | 预付费套餐/Token Pack | 统一 OpenAI & Anthropic 兼容接口，支持 20 个付费模型（QRIS / VA / 借记卡 / USDC Base & BEP-20） | / | / | / | / | / | / | / | / | / |
 | [NVIDIA NIM](https://build.nvidia.com) (glm-4.7) |  免费   |   deepseek-v4-pro/glm-5.1/glm-4.7/deepseek-v4-flash/minimax-m2.7 等开源模型 Up to 40 rpm 不限量使用  |           |           |     |        |           |      |     |             |     |
 | [Kimi Code Andante](https://www.kimi.com/membership/pricing) （kimi-k2.5）             |  ￥49.00   | Kimi Code 可调用|  359/1500万     |  ￥21.46   | 0.44    | 639/2100万    |  ￥30.34   | 0.62   | 2556/8400万   |  ￥121.36    | 2.48    |
 | [Kimi Code Allegretto](https://www.kimi.com/membership/pricing)（kimi-k2.5）           |  ￥199.00  | Kimi Code 20 倍额度  |    1307/6500万       |    ￥89.67       |    0.45     | 9073/3.57亿   |  ￥492.00  | 2.47   | 36292/14.28亿  |  ￥1,968.00  | 9.89    |

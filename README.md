@@ -102,6 +102,7 @@
 | [Augment Code INDIE](https://www.augmentcode.com/pricing) |   $20.00  |   Includes 40,000 credits    |     Usage-based          |  $25.00   |   1.25     |             
 | [Qoder Pro](https://qoder.com/pricing) |   $20.00（为期 2 周的 Pro 试用及 300 Credits）  | 2,000 Credits<br/>更多的对话与智能体请求数   |   Usage-based     |          |     |  
 | [Kilo Pass Starter](https://kilo.ai/pricing) |   $19.00  |  Up to 40% bonus credits |   Usage-based     |     ~$26.6      |    1.4 |   
+| [Saetta AI Basic](https://saettaai.com/plans.html?ref=awesome-coding-plan) |   $15.00  |   One amount for the whole week, no 5-hour window<br/>Pro $50: 10x Basic<br/>Max $100: 20x Basic<br/>15% less when paid yearly<br/>Terminal program, [VS Code extension](https://marketplace.visualstudio.com/items?itemName=saettaai.saetta-ai-code) and OpenAI-compatible API keys with every paid plan    |    Quota-based    |     官方未公布     |         |
 | [Trae Pro](https://www.trae.ai/pricing) |   $10.00 (Free for 7 days)  |   $20 Basic usage + Bonus usage<br/>Unlimited Autocomplete     |     Usage-based       |   $20.00 + 随机赠送 Bonus（有反馈收到 $130）  |    >2    |  
 | [GitHub Copilot Pro](https://github.com/features/copilot/plans) |   $10.00  |   $15 monthly total credits for Pro    |   Usage-based     |   $15   |    1.5    |          
 | [Zed Pro](https://zed.dev/pricing) |   $10.00  |    Unlimited edit predictions<br/>$5 of tokens included<br/>Usage-based billing beyond $5<br/>14-day free trial. No credit card required.    |   Usage-based     |     $5.00/440万 Claude Sonnet 4.6      |   0.5  | 
